@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#064e3b" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>منظومة Q-Fleet | الهايبر المتنقل الذكي</title>
+  <title>منظومة Q-Fleet | السعودية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
     body { background-color: #f1f5f9; color: #1e293b; line-height: 1.6; padding-bottom: 40px; }
@@ -14,12 +13,12 @@
     header h1 { font-size: 1.15rem; font-weight: 800; }
     header p { font-size: 0.72rem; color: #a7f3d0; margin-top: 2px; }
     .live-badge { background: #10b981; color: #022c22; font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
-    nav { max-width: 850px; margin: 14px auto 0; padding: 0 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .tab-btn { padding: 10px 4px; border-radius: 12px; font-weight: 700; font-size: 0.72rem; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
-    .tab-btn.active { background: #047857; color: #fff; border-color: #047857; box-shadow: 0 4px 10px rgba(4, 120, 87, 0.25); }
+    nav { max-width: 850px; margin: 14px auto 0; padding: 0 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .tab-btn { padding: 10px 2px; border-radius: 12px; font-weight: 700; font-size: 0.68rem; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
+    .tab-btn.active { background: #047857; color: #fff; border-color: #047857; }
     main { max-width: 850px; margin: 18px auto 0; padding: 0 16px; }
     .hidden { display: none !important; }
-    .hero-card { background: linear-gradient(135deg, #065f46, #0f766e); color: #fff; padding: 18px; border-radius: 18px; box-shadow: 0 8px 20px rgba(6, 95, 70, 0.2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .hero-card { background: linear-gradient(135deg, #065f46, #0f766e); color: #fff; padding: 18px; border-radius: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
     .hero-tag { background: rgba(255,255,255,0.2); font-size: 0.7rem; padding: 3px 10px; border-radius: 8px; display: inline-block; }
     .hero-card h2 { font-size: 1rem; margin-top: 6px; font-weight: 800; }
     .hero-meta { font-size: 0.78rem; color: #ccfbf1; margin-top: 4px; }
@@ -30,7 +29,7 @@
     .section-head h3 { font-size: 0.95rem; font-weight: 800; color: #0f172a; }
     .section-head span { font-size: 0.72rem; color: #047857; font-weight: 700; background: #d1fae5; padding: 3px 10px; border-radius: 8px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .product-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .product-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
     .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .p-tag { background: #dcfce7; color: #166534; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; }
     .p-stock { font-size: 0.7rem; color: #64748b; }
@@ -70,7 +69,7 @@
     <div class="header-inner">
       <div>
         <h1>منظومة Q-Fleet الذكية</h1>
-        <p>الهايبر المتنقل المستدام • طاقة شمسية 100% • دفع إلكتروني</p>
+        <p>الهايبر المتنقل المستدام • المملكة العربية السعودية • دفع إلكتروني</p>
       </div>
       <span class="live-badge">● 5 عربات نشطة</span>
     </div>
@@ -78,19 +77,19 @@
 
   <nav>
     <button onclick="showTab('customer')" id="btn-customer" class="tab-btn active">🛒 المتجر</button>
-    <button onclick="showTab('tasks')" id="btn-tasks" class="tab-btn">🎯 مهام وجوائز</button>
+    <button onclick="showTab('tasks')" id="btn-tasks" class="tab-btn">🎯 جوائز</button>
+    <button onclick="requestAdminTab('warehouse')" id="btn-warehouse" class="tab-btn">🔒 المخازن</button>
     <button onclick="requestAdminTab('crew')" id="btn-crew" class="tab-btn">🔒 التوزيع</button>
     <button onclick="requestAdminTab('control')" id="btn-control" class="tab-btn">🔒 الإدارة</button>
   </nav>
 
   <main>
-    <!-- 1. المتجر العام (بالعملة فقط) -->
     <section id="tab-customer" class="tab-content">
       <div class="hero-card">
         <div>
           <span class="hero-tag">أقرب عربة متوقفة الآن</span>
-          <h2>عربة #01 - شارع التسعين (المنصورة)</h2>
-          <p class="hero-meta">📍 المسافة: 320 متر • ⏱️ متبقي للانتقال للشارع التالي: <strong id="timer-stay" style="color:#fcd34d;">02:15:00</strong></p>
+          <h2>عربة #01 - الرياض (حي طويق)</h2>
+          <p class="hero-meta">📍 المسافة: 320 متر • ⏱️ متبقي للانتقال للحي التالي: <strong id="timer-stay" style="color:#fcd34d;">02:15:00</strong></p>
         </div>
       </div>
 
@@ -109,14 +108,12 @@
       </div>
       <div id="products-grid" class="grid-2"></div>
     </section>
-
-    <!-- 2. واجهة المهام الذكية (لواصق الحروف + مهام العمل عن بعد) للاحتياجات الأساسية فقط -->
     <section id="tab-tasks" class="tab-content hidden">
       <div class="hero-card" style="background: linear-gradient(135deg, #065f46, #047857);">
         <div>
           <span class="hero-tag">الاحتياجات الغذائية الأساسية فقط</span>
           <h2>اجمع الحروف أو أنجز مهمة عن بُعد واربح سلة أساسية</h2>
-          <p class="hero-meta">كل 10 نقاط = 100 ريال مواد غذائية أساسية (أرز، زيت، دقيق، بقوليات)</p>
+          <p class="hero-meta">كل 10 نقاط = 1 ر.س مواد غذائية أساسية (أرز، زيت، دقيق، بقوليات)</p>
         </div>
         <div style="background:rgba(0,0,0,0.25); padding:10px 14px; border-radius:14px; text-align:center;">
           <span style="font-size:0.68rem; display:block;">رصيدك المعتمد</span>
@@ -124,7 +121,6 @@
         </div>
       </div>
 
-      <!-- تحدي لواصق الحروف المتقطعة -->
       <div class="form-card">
         <h3 style="font-size:0.95rem; font-weight:800; color:#064e3b;">🧩 تحدي اللواصق المتقطعة (كلمة الأسبوع: تـ - و - فـ - يـ - ر)</h3>
         <p style="font-size:0.75rem; color:#475569; margin-top:4px;">مع كل فاتورة شراء تحصل على ملصق يحمل حرفاً وكوداً سرياً. أكمل الحروف الـ 5 واربح <strong>150 نقطة</strong> فوراً!</p>
@@ -141,117 +137,105 @@
         </div>
       </div>
 
-      <!-- منصة المهام عن بعد (Work-Place) -->
       <div class="form-card">
         <h3 style="font-size:0.95rem; font-weight:800; color:#0f172a; margin-bottom:4px;">💻 مهام العمل عن بُعد (للأسر المتعففة والشباب)</h3>
-        <p style="font-size:0.75rem; color:#475569; margin-bottom:10px;">أنجز إحدى المهام التسويقية أو التصميمية البسيطة من منزلك، وأرسل الإثبات ليصلك كود النقاط فوراً:</p>
+        <p style="font-size:0.75rem; color:#475569; margin-bottom:10px;">أنجز إحدى المهام التسويقية أو التصميمية البسيطة من منزلك:</p>
         <div class="task-row">
-          <div>
-            <strong style="font-size:0.82rem; display:block;">🎨 تصميم بطاقة أو بروشور عروض للعربة</strong>
-            <span style="font-size:0.72rem; color:#64748b;">تصميم صورة إعلانية بسيطة بالجوال لعروض الأسبوع</span>
-          </div>
+          <div><strong style="font-size:0.82rem; display:block;">🎨 تصميم بطاقة أو بروشور عروض للعربة</strong><span style="font-size:0.72rem; color:#64748b;">تصميم صورة إعلانية بسيطة بالجوال</span></div>
           <button onclick="claimRemoteTask(100, 'تصميم بروشور عروض', this)" class="btn-pts" style="width:auto; white-space:nowrap;">+100 نقطة</button>
         </div>
         <div class="task-row">
-          <div>
-            <strong style="font-size:0.82rem; display:block;">📱 نشر إعلان العربة في 3 مجموعات بالحي</strong>
-            <span style="font-size:0.72rem; color:#64748b;">مشاركة جدول حركة العربة في حيك السكني</span>
-          </div>
+          <div><strong style="font-size:0.82rem; display:block;">📱 نشر إعلان العربة في 3 مجموعات بالحي</strong><span style="font-size:0.72rem; color:#64748b;">مشاركة جدول حركة العربة في حيك</span></div>
           <button onclick="claimRemoteTask(60, 'نشر إعلان الحي', this)" class="btn-pts" style="width:auto; white-space:nowrap;">+60 نقطة</button>
         </div>
         <div class="task-row" style="margin-bottom:0;">
-          <div>
-            <strong style="font-size:0.82rem; display:block;">🛍️ دعوة 3 جيران للشراء من العربة</strong>
-            <span style="font-size:0.72rem; color:#64748b;">تأكيد أرقام فواتير الجيران الجدد عند الشراء</span>
-          </div>
+          <div><strong style="font-size:0.82rem; display:block;">🛍️ دعوة 3 جيران للشراء من العربة</strong><span style="font-size:0.72rem; color:#64748b;">تأكيد أرقام فواتير الجيران الجدد</span></div>
           <button onclick="claimRemoteTask(90, 'دعوة جيران جدد', this)" class="btn-pts" style="width:auto; white-space:nowrap;">+90 نقطة</button>
         </div>
       </div>
 
-      <!-- باقات الاحتياجات الأساسية فقط -->
-      <div class="section-head">
-        <h3>استبدال النقاط بالمواد الغذائية الأساسية فقط</h3>
-        <span>أساسيات المنزل</span>
-      </div>
+      <div class="section-head"><h3>استبدال النقاط بالمواد الغذائية الأساسية فقط</h3><span>أساسيات المنزل</span></div>
       <div class="grid-2">
         <div class="product-card">
-          <div>
-            <div class="p-top"><span class="p-tag">احتياج أساسي</span><span class="p-stock">قيمة الدعم: 1,000 ريال</span></div>
-            <h4>باقة الأساسيات (أرز 2 كجم + فاصوليا + صلصة)</h4>
-            <div class="p-price"><strong style="color:#d97706;">100 نقطة</strong></div>
-          </div>
+          <div><div class="p-top"><span class="p-tag">احتياج أساسي</span><span class="p-stock">قيمة الدعم: 10 ر.س</span></div><h4>باقة الأساسيات (أرز 2 كجم + فاصوليا + معجون)</h4><div class="p-price"><strong style="color:#d97706;">100 نقطة</strong></div></div>
           <button onclick="redeemBasket(100, 'باقة الأساسيات')" class="btn-pts">استلام الباقة مجاناً</button>
         </div>
         <div class="product-card">
-          <div>
-            <div class="p-top"><span class="p-tag">احتياج أساسي</span><span class="p-stock">قيمة الدعم: 1,500 ريال</span></div>
-            <h4>باقة الأسرة (دقيق 3 كجم + زيت طبخ + سكر 2 كجم)</h4>
-            <div class="p-price"><strong style="color:#d97706;">150 نقطة</strong></div>
-          </div>
+          <div><div class="p-top"><span class="p-tag">احتياج أساسي</span><span class="p-stock">قيمة الدعم: 15 ر.س</span></div><h4>باقة الأسرة (دقيق 3 كجم + زيت طبخ + سكر 2 كجم)</h4><div class="p-price"><strong style="color:#d97706;">150 نقطة</strong></div></div>
           <button onclick="redeemBasket(150, 'باقة الأسرة')" class="btn-pts">استلام الباقة مجاناً</button>
         </div>
       </div>
     </section>
+    <section id="tab-warehouse" class="tab-content hidden">
+      <div class="list-card" style="border-right: 4px solid #047857;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:0.95rem; font-weight:800; color:#064e3b;">🏭 رقابة مخزون العربات والمخزون الاحتياطي</h3>
+          <select id="wh-truck-select" onchange="renderWarehouse()" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-weight:700; font-size:0.78rem;">
+            <option value="0">عربة #01 - الرياض (طويق)</option>
+            <option value="1">عربة #02 - الرياض (الياسمين)</option>
+            <option value="2">عربة #03 - الدمام (الفيصلية)</option>
+            <option value="3">عربة #04 - جدة (الروضة)</option>
+            <option value="4">عربة #05 - المدينة المنورة</option>
+          </select>
+        </div>
+        <div id="wh-alert-banner" class="hidden" style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:10px; border-radius:10px; font-size:0.78rem; font-weight:800; margin-bottom:10px;">
+          🚨 تنبيه إمداد عاجل: أحد الأصناف وصل للحد الاحتياطي (قفل السحب الاحتياطي مُفعّل)! تم إرسال إشعار لسيارة الإمداد.
+        </div>
+        <div id="warehouse-items-list"></div>
+      </div>
+    </section>
 
-    <!-- 3. فريق التوزيع (محمي برمز) -->
     <section id="tab-crew" class="tab-content hidden">
       <div class="dark-panel">
         <h2 style="font-size:0.95rem; font-weight:800;">تنظيم فريق العمل الميداني (أكواد التحقق واللواصق)</h2>
-        <p style="font-size:0.75rem; color:#94a3b8; margin:4px 0 12px;">التبديل الدوري خلال: <strong id="timer-shift" style="color:#34d399;">01:42:18</strong> • كود اعتماد المهام عن بُعد: <strong style="color:#fcd34d;">7788</strong></p>
+        <p style="font-size:0.75rem; color:#94a3b8; margin:4px 0 12px;">التبديل الدوري خلال: <strong id="timer-shift" style="color:#34d399;">01:42:18</strong> • كود اعتماد المهام: <strong style="color:#fcd34d;">7788</strong></p>
         <div style="background:#1e293b; border:1px dashed #34d399; padding:10px; border-radius:10px; font-size:0.75rem; margin-bottom:12px; color:#a7f3d0;">
-          🧩 <strong>أكواد لواصق الحروف المطبوعة على الفواتير:</strong><br/>
-          حرف (ت): <strong>Q11</strong> | حرف (و): <strong>Q22</strong> | حرف (ف): <strong>Q33</strong> | حرف (ي): <strong>Q44</strong> | حرف (ر): <strong>Q55</strong>
+          🧩 <strong>أكواد لواصق الحروف:</strong> (ت): <strong>Q11</strong> | (و): <strong>Q22</strong> | (ف): <strong>Q33</strong> | (ي): <strong>Q44</strong> | (ر): <strong>Q55</strong>
         </div>
         <div class="grid-2" style="margin-bottom:0;">
-          <div class="crew-card"><strong>1. السائق</strong>متابعة خط السير والانتقال بين الشوارع والطاقة الشمسية</div>
-          <div class="crew-card"><strong>2. مندوب التوصيل</strong>توصيل الطلبات القريبة + جهاز الدفع اللاسلكي</div>
+          <div class="crew-card"><strong>1. السائق</strong>متابعة خط السير والانتقال بين الأحياء والطاقة الشمسية</div>
+          <div class="crew-card"><strong>2. مندوب التوصيل</strong>توصيل الطلبات القريبة + جهاز مدى / NFC</div>
           <div class="crew-card"><strong>3. منسق التجهيز</strong>تجهيز الطلبات وتسليم ملصق الحرف مع كل فاتورة</div>
           <div class="crew-card"><strong>4. مسؤول المبيعات</strong>إتمام الدفع الرقمي وتسليم باقات الأساسيات</div>
         </div>
       </div>
-      <div class="info-box">💳 نظام الدفع الإلكتروني: جميع المعاملات تتم رقمياً عبر البطاقات الذكية أو التحويل البنكي المعتمد للشركة.</div>
+      <div class="info-box">💳 نظام الدفع الإلكتروني: جميع المعاملات تتم رقمياً عبر مدى / Apple Pay أو بطاقة كيو الذكية.</div>
     </section>
 
-    <!-- 4. إدارة العمليات والرقابة المالية للمسؤول (محمي برمز) -->
     <section id="tab-control" class="tab-content hidden">
       <div class="grid-2">
-        <div class="stat-card"><small>العربات العاملة بالميدان</small><strong>5 عربات</strong><small style="color:#047857;">تعمل بنظام 3 نوبات</small></div>
+        <div class="stat-card"><small>العربات العاملة بالميدان</small><strong>5 عربات</strong><small style="color:#047857;">الرياض • جدة • الدمام • المدينة</small></div>
         <div class="stat-card"><small>إجمالي الطاقم الميداني</small><strong>20 موظفاً</strong><small>4 موظفين لكل عربة</small></div>
         <div class="stat-card"><small>إنتاج الطاقة الشمسية</small><strong>250 kW</strong><small style="color:#047857;">تكلفة طاقة صفرية</small></div>
-        <div class="stat-card"><small>التسويات البنكية</small><strong style="color:#1d4ed8;">100%</strong><small style="color:#1d4ed8;">دفع إلكتروني متكامل</small></div>
+        <div class="stat-card"><small>التسويات البنكية</small><strong style="color:#1d4ed8;">100%</strong><small style="color:#1d4ed8;">مدى / NFC متكامل</small></div>
       </div>
 
       <div class="list-card" style="border: 2px solid #f59e0b;">
-        <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; color:#92400e;">📊 رقابة النقاط وتكلفة الدعم (مواد أساسية فقط)</h3>
+        <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; color:#92400e;">📊 رقابة النقاط وتكلفة الدعم (ر.س)</h3>
         <div class="grid-2" style="margin-bottom:10px;">
           <div class="stat-card" style="background:#fffbeb;"><small>إجمالي النقاط المصروفة</small><strong id="stat-pts" style="color:#b45309;">1,250 نقطة</strong><small>المستفيدون المقبولون: <b id="stat-acc">10</b></small></div>
-          <div class="stat-card" style="background:#fef2f2;"><small>التكلفة المالية (المقبول)</small><strong id="stat-cost" style="color:#991b1b;">12,500 ريال</strong><small>المحاولات المرفوضة/المكررة: <b id="stat-rej">3</b></small></div>
+          <div class="stat-card" style="background:#fef2f2;"><small>التكلفة المالية (المقبول)</small><strong id="stat-cost" style="color:#991b1b;">125 ر.س</strong><small>المحاولات المرفوضة: <b id="stat-rej">3</b></small></div>
         </div>
         <div id="audit-log"></div>
       </div>
 
-      <div class="list-card">
-        <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px;">🚚 جدول تشغيل وحركة العربات في الميدان (5 عربات)</h3>
-        <div id="fleet-list"></div>
-      </div>
+      <div class="list-card"><h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px;">🚚 جدول تشغيل وحركة العربات في المملكة</h3><div id="fleet-list"></div></div>
 
       <div class="list-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="font-size:0.95rem; font-weight:800;">👷 سجل الحضور وساعات الدوام للطاقم</h3>
+          <h3 style="font-size:0.95rem; font-weight:800;">👷 سجل الحضور وساعات الدوام</h3>
           <select id="truck-selector" onchange="renderWorkers()" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-weight:700; font-size:0.78rem;">
-            <option value="0">عربة #01 (4 عمال)</option>
-            <option value="1">عربة #02 (4 عمال)</option>
-            <option value="2">عربة #03 (4 عمال)</option>
-            <option value="3">عربة #04 (4 عمال)</option>
-            <option value="4">عربة #05 (4 عمال)</option>
+            <option value="0">عربة #01 - الرياض</option>
+            <option value="1">عربة #02 - الرياض</option>
+            <option value="2">عربة #03 - الدمام</option>
+            <option value="3">عربة #04 - جدة</option>
+            <option value="4">عربة #05 - المدينة</option>
           </select>
         </div>
-        <p style="font-size:0.72rem; color:#64748b; margin-bottom:8px;">* اضغط على حالة العامل لتبديلها بين (حاضر / غائب):</p>
         <div id="workers-list"></div>
       </div>
     </section>
   </main>
-
   <div id="pay-modal" class="modal-bg hidden">
     <div class="modal-box">
       <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:8px;">💳 إتمام الدفع الإلكتروني</h3>
@@ -259,8 +243,8 @@
       <p id="modal-price" style="font-size:0.9rem; font-weight:900; margin:6px 0 12px;"></p>
       <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; font-size:0.78rem; margin-bottom:14px;">
         <strong>خيارات الدفع المتاحة:</strong><br/>
-        • بطاقة كيو الذكية (NFC) عند الاستلام<br/>
-        • التحويل البنكي / المحافظ الإلكترونية (حساب الشركة المعتمد)
+        • بطاقة مدى / Apple Pay عند الاستلام<br/>
+        • بطاقة كيو الذكية (NFC)
       </div>
       <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:8px;">
         <button onclick="confirmDemoOrder()" class="btn-card">تأكيد الطلب التجريبي</button>
@@ -272,179 +256,154 @@
   <footer>تصميم وتطوير: م. محمد فؤاد • منظومة Q-Fleet للتوزيع المستدام</footer>
 
   <script>
-    var tokens = 0;
-    var isAdminUnlocked = false;
-    var ADMIN_PIN = "2026";
-    var FIELD_VERIFY_CODE = "7788";
-    var selectedOrder = { name: "", price: 0 };
-
-    var totalPointsSpent = 1250;
-    var acceptedCount = 10;
-    var rejectedCount = 3;
+    var tokens = 0, isAdminUnlocked = false, ADMIN_PIN = "2026", FIELD_VERIFY_CODE = "7788", selectedOrder = { name: "", price: 0 };
+    var totalPointsSpent = 1250, acceptedCount = 10, rejectedCount = 3;
     var auditEntries = [
-      { name: "سالم محمد", pts: 100, cost: 1000, status: "مقبول", note: "مهمة عن بُعد: تصميم بروشور عروض الأسبوع" },
-      { name: "مستخدم مكرر", pts: 100, cost: 1000, status: "مرفوض", note: "حظر آلي: محاولة تكرار كود ملصق مستخدم" },
-      { name: "أم خالد", pts: 150, cost: 1500, status: "مقبول", note: "أكملت جمع ملصقات كلمة (توفير) من المشتريات" }
+      { name: "سالم محمد", pts: 100, cost: 10, status: "مقبول", note: "مهمة عن بُعد: تصميم بروشور عروض الأسبوع" },
+      { name: "مستخدم مكرر", pts: 100, cost: 10, status: "مرفوض", note: "حظر آلي: محاولة تكرار كود ملصق مستخدم" },
+      { name: "أم خالد", pts: 150, cost: 15, status: "مقبول", note: "أكملت جمع ملصقات كلمة (توفير) من المشتريات" }
     ];
 
     function renderAuditLog() {
       document.getElementById('stat-pts').innerText = totalPointsSpent.toLocaleString() + " نقطة";
       document.getElementById('stat-acc').innerText = acceptedCount;
-      document.getElementById('stat-cost').innerText = (totalPointsSpent * 10).toLocaleString() + " ريال";
+      document.getElementById('stat-cost').innerText = (totalPointsSpent / 10).toLocaleString() + " ر.س";
       document.getElementById('stat-rej').innerText = rejectedCount;
       var html = "";
       for (var i = 0; i < auditEntries.length; i++) {
         var a = auditEntries[i];
-        var badge = a.status === "مقبول" ? '<span class="badge-active">مقبول (' + a.cost + ' ريال)</span>' : '<span class="badge-reject">مرفوض</span>';
-        html += '<div class="truck-row" style="margin-bottom:6px; padding:8px 10px;">';
-        html += '<div class="truck-head" style="margin-bottom:2px;"><span>' + a.name + ' (' + a.pts + ' نقطة)</span>' + badge + '</div>';
-        html += '<div style="color:#475569; font-size:0.74rem;">' + a.note + '</div>';
-        html += '</div>';
+        var badge = a.status === "مقبول" ? '<span class="badge-active">مقبول (' + a.cost + ' ر.س)</span>' : '<span class="badge-reject">مرفوض</span>';
+        html += '<div class="truck-row"><div class="truck-head"><span>' + a.name + ' (' + a.pts + ' نقطة)</span>' + badge + '</div><div style="color:#475569;">' + a.note + '</div></div>';
       }
       document.getElementById('audit-log').innerHTML = html;
     }
 
     var stickerCodes = { "Q11": 0, "Q22": 1, "Q33": 2, "Q44": 3, "Q55": 4 };
-    var unlockedLetters = [false, false, false, false, false];
-    var wordRewardClaimed = false;
+    var unlockedLetters = [false, false, false, false, false], wordRewardClaimed = false;
 
     function redeemSticker() {
       var code = document.getElementById('sticker-code').value.trim().toUpperCase();
       if (stickerCodes.hasOwnProperty(code)) {
         var idx = stickerCodes[code];
-        if (unlockedLetters[idx]) {
-          alert("⚠️ هذا الحرف مفعل لديك مسبقاً!");
-          return;
-        }
+        if (unlockedLetters[idx]) { alert("⚠️ هذا الحرف مفعل لديك مسبقاً!"); return; }
         unlockedLetters[idx] = true;
         document.getElementById('let-' + idx).classList.add('unlocked');
         document.getElementById('sticker-code').value = "";
-        var allDone = unlockedLetters.every(function(v) { return v === true; });
-        if (allDone && !wordRewardClaimed) {
-          wordRewardClaimed = true;
-          tokens += 150;
-          totalPointsSpent += 150;
-          acceptedCount++;
-          auditEntries.unshift({ name: "فائز تحدي اللواصق (توفير)", pts: 150, cost: 1500, status: "مقبول", note: "أكمل جمع ملصقات الحروف الـ 5 من فواتير الشراء" });
-          renderAuditLog();
-          document.getElementById('user-tokens').innerText = tokens + " نقطة";
-          alert("🎉 مبارك! أكملت كلمة (توفير) وحصلت على 150 نقطة لاستلام باقة الأساسيات مجاناً!");
-        } else {
-          alert("✅ تم تفعيل الحرف بنجاح! اجمع باقي الحروف من فواتير الشراء.");
-        }
-      } else {
-        rejectedCount++;
-        renderAuditLog();
-        alert("❌ كود الملصق غير صحيح! تجد الكود مطبوعاً على ملصق فاتورة الشراء.");
-      }
+        if (unlockedLetters.every(function(v) { return v; }) && !wordRewardClaimed) {
+          wordRewardClaimed = true; tokens += 150; totalPointsSpent += 150; acceptedCount++;
+          auditEntries.unshift({ name: "فائز تحدي اللواصق", pts: 150, cost: 15, status: "مقبول", note: "أكمل ملصقات كلمة (توفير)" });
+          renderAuditLog(); document.getElementById('user-tokens').innerText = tokens + " نقطة";
+          alert("🎉 مبارك! أكملت كلمة (توفير) وحصلت على 150 نقطة!");
+        } else { alert("✅ تم تفعيل الحرف بنجاح!"); }
+      } else { rejectedCount++; renderAuditLog(); alert("❌ كود الملصق غير صحيح!"); }
     }
 
     function claimRemoteTask(pts, taskName, btn) {
-      var taskKey = "qfleet_task_" + pts;
+      var taskKey = "qfleet_sa_" + pts;
       if (localStorage.getItem(taskKey) === "done") {
-        rejectedCount++;
-        auditEntries.unshift({ name: "محاولة تكرار مهمة (" + taskName + ")", pts: pts, cost: pts * 10, status: "مرفوض", note: "حظر آلي: تم استلام مكافأة هذه المهمة مسبقاً من هذا الجهاز" });
-        renderAuditLog();
-        alert("⏳ لقد أنجزت هذه المهمة وحصلت على نقاطها مسبقاً هذا الأسبوع.");
-        return;
+        rejectedCount++; renderAuditLog(); alert("⏳ لقد أنجزت هذه المهمة مسبقاً هذا الأسبوع."); return;
       }
-      var userName = prompt("✍️ اكتب اسمك أو لقبك لتسجيل الإنجاز في سجل المهام:");
-      if (!userName || userName.trim().length < 3) return;
-      var verify = prompt("🔐 أدخل كود الاعتماد المرسل لك بعد مراجعة إثبات المهمة:");
+      var userName = prompt("✍️ اكتب اسمك لتسجيل الإنجاز:");
+      if (!userName || userName.trim().length < 2) return;
+      var verify = prompt("🔐 أدخل كود الاعتماد (7788):");
       if (verify === FIELD_VERIFY_CODE) {
-        localStorage.setItem(taskKey, "done");
-        tokens += pts;
-        totalPointsSpent += pts;
-        acceptedCount++;
-        auditEntries.unshift({ name: userName.trim(), pts: pts, cost: pts * 10, status: "مقبول", note: "مهمة عن بُعد: " + taskName });
-        renderAuditLog();
-        document.getElementById('user-tokens').innerText = tokens + " نقطة";
-        btn.disabled = true;
-        btn.innerText = "مُعتمد ✓";
-        btn.style.background = "#94a3b8";
-        alert("✅ تم اعتماد مهمتك (" + taskName + ") وإضافة " + pts + " نقطة لرصيدك!");
-      } else if (verify !== null) {
-        rejectedCount++;
-        renderAuditLog();
-        alert("❌ كود الاعتماد غير صحيح! أرسل صورة التصميم أو النشر للمشرف لاستلام الكود.");
-      }
+        localStorage.setItem(taskKey, "done"); tokens += pts; totalPointsSpent += pts; acceptedCount++;
+        auditEntries.unshift({ name: userName.trim(), pts: pts, cost: pts / 10, status: "مقبول", note: "مهمة عن بُعد: " + taskName });
+        renderAuditLog(); document.getElementById('user-tokens').innerText = tokens + " نقطة";
+        btn.disabled = true; btn.innerText = "مُعتمد ✓"; btn.style.background = "#94a3b8";
+        alert("✅ تم اعتماد مهمتك وإضافة " + pts + " نقطة!");
+      } else if (verify !== null) { rejectedCount++; renderAuditLog(); alert("❌ كود الاعتماد غير صحيح!"); }
     }
 
     function redeemBasket(pts, name) {
       if (tokens >= pts) {
-        tokens -= pts;
-        document.getElementById('user-tokens').innerText = tokens + " نقطة";
-        alert("✅ تم اعتماد استلام (" + name + ") مجاناً! أظهر هذه الشاشة لمسؤول المبيعات في العربة.");
-      } else {
-        alert("⚠️ رصيد نقاطك الحالي (" + tokens + " نقطة) لا يكفي لهذه الباقة.");
+        tokens -= pts; document.getElementById('user-tokens').innerText = tokens + " نقطة";
+        alert("✅ تم اعتماد استلام (" + name + ") مجاناً!");
+      } else { alert("⚠️ رصيد نقاطك لا يكفي."); }
+    }
+    var truckInventories = [
+      [{ name: "فاصوليا حمراء مطبوخة", delivered: 200, sold: 145, reserve: 30 }, { name: "تونة قطع خفيفة", delivered: 150, sold: 120, reserve: 30 }, { name: "أرز بسمتي 5 كجم", delivered: 100, sold: 65, reserve: 20 }, { name: "زيت طبخ 1.5 لتر", delivered: 180, sold: 152, reserve: 25 }],
+      [{ name: "سلة خضروات 4 كجم", delivered: 120, sold: 95, reserve: 25 }, { name: "بطاطس وبصل 5 كجم", delivered: 140, sold: 80, reserve: 20 }],
+      [{ name: "صدور دجاج مجمدة 2 كجم", delivered: 110, sold: 90, reserve: 20 }, { name: "لحم مفروم بقري 1 كجم", delivered: 90, sold: 55, reserve: 15 }],
+      [{ name: "حليب مجفف 1.8 كجم", delivered: 130, sold: 105, reserve: 25 }, { name: "جبن أبيض كريمي", delivered: 160, sold: 90, reserve: 20 }],
+      [{ name: "سكر أبيض 5 كجم", delivered: 150, sold: 125, reserve: 25 }, { name: "معجون طماطم (12 علبة)", delivered: 140, sold: 85, reserve: 20 }]
+    ];
+
+    function renderWarehouse() {
+      var tIdx = document.getElementById('wh-truck-select').value;
+      var items = truckInventories[tIdx], hasLowStock = false, html = "";
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i], rem = it.delivered - it.sold, isLow = rem <= it.reserve;
+        if (isLow) hasLowStock = true;
+        var badge = isLow ? '<span class="badge-reject">⚠️ وصل للاحتياط (' + rem + ') - مقفل</span>' : '<span class="badge-active">متوفر: ' + rem + ' قطعة</span>';
+        html += '<div class="truck-row"><div class="truck-head"><span>📦 ' + it.name + '</span>' + badge + '</div>';
+        html += '<div style="margin-bottom:6px;">المسلّم: <b>' + it.delivered + '</b> | المباع: <b>' + it.sold + '</b> | الاحتياطي المحمي: <b>' + it.reserve + '</b></div>';
+        html += '<div style="display:flex;gap:6px;"><button onclick="simSale(' + tIdx + ',' + i + ')" class="btn-card" style="padding:6px;">تسجيل بيع (-1)</button><button onclick="restock(' + tIdx + ',' + i + ')" class="btn-pts" style="padding:6px;background:#0284c7;">إمداد جديد (+50)</button></div></div>';
       }
+      document.getElementById('warehouse-items-list').innerHTML = html;
+      var b = document.getElementById('wh-alert-banner');
+      if (hasLowStock) b.classList.remove('hidden'); else b.classList.add('hidden');
     }
 
+    function simSale(tIdx, iIdx) {
+      var it = truckInventories[tIdx][iIdx];
+      if ((it.delivered - it.sold) <= it.reserve) { alert("🛑 مرفوض نظامياً! وصل الصنف للحد الاحتياطي (" + it.reserve + " قطعة). تم إشعار سيارة الإمداد."); return; }
+      it.sold++; renderWarehouse();
+    }
+
+    function restock(tIdx, iIdx) { truckInventories[tIdx][iIdx].delivered += 50; renderWarehouse(); alert("✅ تم إضافة 50 قطعة من سيارة الإمداد!"); }
+
     var fleetData = [
-      { id: "عربة #01", type: "معلبات وحبوب", currentSt: "شارع التسعين - المنصورة", nextSt: "حي عبدالعزيز", start: "08:00 ص", end: "04:00 م", moveAt: "11:30 ص" },
-      { id: "عربة #02", type: "خضروات وفواكه", currentSt: "الشيخ عثمان - السيلة", nextSt: "الممدارة", start: "08:00 ص", end: "04:00 م", moveAt: "12:00 م" },
-      { id: "عربة #03", type: "لحوم ومجمدات", currentSt: "خور مكسر - السعادة", nextSt: "كريتر", start: "09:00 ص", end: "05:00 م", moveAt: "01:00 م" },
-      { id: "عربة #04", type: "ألبان وزيوت", currentSt: "المعلا - الشارع الرئيسي", nextSt: "التواهي", start: "09:00 ص", end: "05:00 م", moveAt: "12:30 م" },
-      { id: "عربة #05", type: "هايبر شامل", currentSt: "البريقة - إنماء", nextSt: "الشعب", start: "10:00 ص", end: "06:00 م", moveAt: "02:00 م" }
+      { id: "عربة #01", type: "معلبات وحبوب", currentSt: "الرياض - حي طويق", nextSt: "حي لبن", start: "08:00 ص", end: "04:00 م", moveAt: "11:30 ص" },
+      { id: "عربة #02", type: "خضروات وفواكه", currentSt: "الرياض - حي الياسمين", nextSt: "حي الملقا", start: "08:00 ص", end: "04:00 م", moveAt: "12:00 م" },
+      { id: "عربة #03", type: "لحوم ومجمدات", currentSt: "الدمام - حي الفيصلية", nextSt: "حي الشاطئ", start: "09:00 ص", end: "05:00 م", moveAt: "01:00 م" },
+      { id: "عربة #04", type: "ألبان وزيوت", currentSt: "جدة - حي الروضة", nextSt: "حي السلامة", start: "09:00 ص", end: "05:00 م", moveAt: "12:30 م" },
+      { id: "عربة #05", type: "هايبر شامل", currentSt: "المدينة المنورة - العزيزية", nextSt: "حي قباء", start: "10:00 ص", end: "06:00 م", moveAt: "02:00 م" }
     ];
 
     var workersData = [
-      [{ name: "أحمد سالم (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "خالد علي (مندوب توصيل)", hours: "8 ساعات", status: "حاضر" }, { name: "ياسر محمد (منسق تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "طارق حسن (مسؤول مبيعات)", hours: "8 ساعات", status: "حاضر" }],
-      [{ name: "سعيد عبدالله (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "ماجد ناصر (مندوب توصيل)", hours: "8 ساعات", status: "غائب" }, { name: "عمر فاروق (منسق تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "بلال عوض (مسؤول مبيعات)", hours: "8 ساعات", status: "حاضر" }],
-      [{ name: "سامي قاسم (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "وهيب صالح (مندوب توصيل)", hours: "8 ساعات", status: "حاضر" }, { name: "نادر جمال (منسق تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "رامي عادل (مسؤول مبيعات)", hours: "8 ساعات", status: "حاضر" }],
-      [{ name: "فهد محسن (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "زياد أمين (مندوب توصيل)", hours: "8 ساعات", status: "حاضر" }, { name: "هاني مراد (منسق تجهيز)", hours: "8 ساعات", status: "غائب" }, { name: "كمال رشيد (مسؤول مبيعات)", hours: "8 ساعات", status: "حاضر" }],
-      [{ name: "وليد أنور (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "باسم شوقي (مندوب توصيل)", hours: "8 ساعات", status: "حاضر" }, { name: "مهند نبيل (منسق تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "علاء توفيق (مسؤول مبيعات)", hours: "8 ساعات", status: "حاضر" }]
+      [{ name: "سعود العتيبي (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "فهد القحطاني (مندوب)", hours: "8 ساعات", status: "حاضر" }, { name: "عبدالله الشمري (تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "سلطان الدوسري (مبيعات)", hours: "8 ساعات", status: "حاضر" }],
+      [{ name: "خالد الحربي (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "نايف المطيري (مندوب)", hours: "8 ساعات", status: "غائب" }, { name: "تركي الغامدي (تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "بندر الزهراني (مبيعات)", hours: "8 ساعات", status: "حاضر" }],
+      [{ name: "ماجد السبيعي (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "راكان الشهري (مندوب)", hours: "8 ساعات", status: "حاضر" }, { name: "ياسر البقمي (تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "عادل العنزي (مبيعات)", hours: "8 ساعات", status: "حاضر" }],
+      [{ name: "طارق الجهني (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "زياد المالكي (مندوب)", hours: "8 ساعات", status: "حاضر" }, { name: "هاني العمري (تجهيز)", hours: "8 ساعات", status: "غائب" }, { name: "وليد الشمراني (مبيعات)", hours: "8 ساعات", status: "حاضر" }],
+      [{ name: "مشعل الرشيدي (سائق)", hours: "8 ساعات", status: "حاضر" }, { name: "باسم البلوي (مندوب)", hours: "8 ساعات", status: "حاضر" }, { name: "مهند الصاعدي (تجهيز)", hours: "8 ساعات", status: "حاضر" }, { name: "علاء المحمدي (مبيعات)", hours: "8 ساعات", status: "حاضر" }]
     ];
 
     function renderFleet() {
       var html = "";
       for (var i = 0; i < fleetData.length; i++) {
         var f = fleetData[i];
-        html += '<div class="truck-row">';
-        html += '<div class="truck-head"><span>🚚 ' + f.id + ' (' + f.type + ')</span><span class="badge-active">نشطة بالميدان</span></div>';
-        html += '<div>📍 <strong>الموقع الحالي:</strong> ' + f.currentSt + ' ⬅️ <strong>الشارع التالي:</strong> ' + f.nextSt + '</div>';
-        html += '<div style="margin-top:4px; color:#475569;">⏰ <strong>بداية الدوام:</strong> ' + f.start + ' | <strong>نهاية الدوام:</strong> ' + f.end + ' | 🔄 <strong>موعد الانتقال:</strong> ' + f.moveAt + '</div>';
-        html += '</div>';
+        html += '<div class="truck-row"><div class="truck-head"><span>🚚 ' + f.id + ' (' + f.type + ')</span><span class="badge-active">نشطة بالميدان</span></div><div>📍 <b>الحالي:</b> ' + f.currentSt + ' ⬅️ <b>التالي:</b> ' + f.nextSt + '</div><div>⏰ <b>الدوام:</b> ' + f.start + ' - ' + f.end + ' | 🔄 <b>الانتقال:</b> ' + f.moveAt + '</div></div>';
       }
       document.getElementById('fleet-list').innerHTML = html;
     }
 
     function renderWorkers() {
-      var truckIdx = document.getElementById('truck-selector').value;
-      var list = workersData[truckIdx];
-      var html = "";
+      var tIdx = document.getElementById('truck-selector').value, list = workersData[tIdx], html = "";
       for (var i = 0; i < list.length; i++) {
-        var w = list[i];
-        var btnClass = w.status === "حاضر" ? "status-present" : "status-absent";
-        html += '<div class="worker-row">';
-        html += '<span><strong>' + w.name + '</strong> (' + w.hours + ')</span>';
-        html += '<button onclick="toggleWorkerStatus(' + truckIdx + ', ' + i + ')" class="' + btnClass + '">' + w.status + '</button>';
-        html += '</div>';
+        var w = list[i], cls = w.status === "حاضر" ? "status-present" : "status-absent";
+        html += '<div class="worker-row"><span><b>' + w.name + '</b> (' + w.hours + ')</span><button onclick="toggleW(' + tIdx + ',' + i + ')" class="' + cls + '">' + w.status + '</button></div>';
       }
       document.getElementById('workers-list').innerHTML = html;
     }
-
-    function toggleWorkerStatus(tIdx, wIdx) {
-      workersData[tIdx][wIdx].status = workersData[tIdx][wIdx].status === "حاضر" ? "غائب" : "حاضر";
-      renderWorkers();
-    }
+    function toggleW(t, w) { workersData[t][w].status = workersData[t][w].status === "حاضر" ? "غائب" : "حاضر"; renderWorkers(); }
 
     var catNames = { canned: "قسم المعلبات", fresh: "قسم الخضروات والفواكه", dairy: "قسم الألبان والأجبان", oils: "قسم الزيوت والسمن", grains: "قسم الحبوب والبقوليات", frozen: "قسم اللحوم والمجمدات" };
     var products = [
-      { cat: "canned", name: "فاصوليا حمراء مطبوخة (عرض حبتين)", price: 900, oldPrice: 1600, stock: 450, tag: "خصم 45%" },
-      { cat: "canned", name: "تونة قطع خفيفة (شدة 4 علب)", price: 2800, oldPrice: 4000, stock: 380, tag: "توفير 30%" },
-      { cat: "canned", name: "صلصة طماطم مركزة (كرتون 12 علبة)", price: 2200, oldPrice: 3200, stock: 210, tag: "سعر الجملة" },
-      { cat: "fresh", name: "سلة خضروات طازجة مشكلة 4 كجم", price: 2400, oldPrice: 3500, stock: 80, tag: "قطف اليوم" },
-      { cat: "fresh", name: "بطاطس وبصل بلدي درجة أولى 5 كجم", price: 2100, oldPrice: 3000, stock: 140, tag: "طازج" },
-      { cat: "fresh", name: "تفاح أحمر مستورد 2 كجم", price: 2700, oldPrice: 3800, stock: 110, tag: "مبرد" },
-      { cat: "dairy", name: "حليب مجفف عائلي 1.8 كجم", price: 4800, oldPrice: 6800, stock: 180, tag: "سعر المصنع" },
-      { cat: "dairy", name: "جبن أبيض كريمي 900 جم", price: 1900, oldPrice: 2800, stock: 150, tag: "إفراغ مخزون" },
-      { cat: "oils", name: "زيت طبخ نقي 1.5 لتر", price: 2200, oldPrice: 3300, stock: 310, tag: "الأكثر طلباً" },
-      { cat: "oils", name: "سمن نباتي فاخر 2 كجم", price: 3100, oldPrice: 4400, stock: 130, tag: "عرض خاص" },
-      { cat: "grains", name: "أرز بسمتي فاخر 5 كجم", price: 6400, oldPrice: 8800, stock: 200, tag: "عرض العائلة" },
-      { cat: "grains", name: "سكر أبيض ناعم 5 كجم", price: 3600, oldPrice: 4900, stock: 290, tag: "أساسي" },
-      { cat: "frozen", name: "صدور دجاج مجمدة طرية 2 كجم", price: 4200, oldPrice: 6000, stock: 120, tag: "تجميد عميق" },
-      { cat: "frozen", name: "لحم مفروم بقري صافي 1 كجم", price: 3800, oldPrice: 5200, stock: 95, tag: "طازج مجمد" }
+      { cat: "canned", name: "فاصوليا حمراء مطبوخة (حبتين)", price: 6, oldPrice: 10, stock: 450, tag: "خصم 40%" },
+      { cat: "canned", name: "تونة قطع خفيفة (4 علب)", price: 18, oldPrice: 26, stock: 380, tag: "توفير 30%" },
+      { cat: "canned", name: "معجون طماطم (كرتون 12 علبة)", price: 15, oldPrice: 22, stock: 210, tag: "سعر الجملة" },
+      { cat: "fresh", name: "سلة خضروات طازجة 4 كجم", price: 16, oldPrice: 24, stock: 80, tag: "قطف اليوم" },
+      { cat: "fresh", name: "بطاطس وبصل بلدي 5 كجم", price: 14, oldPrice: 20, stock: 140, tag: "طازج" },
+      { cat: "fresh", name: "تفاح أحمر فاخر 2 كجم", price: 17, oldPrice: 24, stock: 110, tag: "مبرد" },
+      { cat: "dairy", name: "حليب مجفف عائلي 1.8 كجم", price: 42, oldPrice: 58, stock: 180, tag: "سعر المصنع" },
+      { cat: "dairy", name: "جبن أبيض كريمي 900 جم", price: 15, oldPrice: 22, stock: 150, tag: "إفراغ مخزون" },
+      { cat: "oils", name: "زيت طبخ نقي 1.5 لتر", price: 14, oldPrice: 21, stock: 310, tag: "الأكثر طلباً" },
+      { cat: "oils", name: "سمن نباتي فاخر 2 كجم", price: 22, oldPrice: 32, stock: 130, tag: "عرض خاص" },
+      { cat: "grains", name: "أرز بسمتي فاخر 5 كجم", price: 34, oldPrice: 46, stock: 200, tag: "عرض العائلة" },
+      { cat: "grains", name: "سكر أبيض ناعم 5 كجم", price: 19, oldPrice: 26, stock: 290, tag: "أساسي" },
+      { cat: "frozen", name: "صدور دجاج مجمدة 2 كجم", price: 29, oldPrice: 42, stock: 120, tag: "تجميد عميق" },
+      { cat: "frozen", name: "لحم مفروم بقري 1 كجم", price: 26, oldPrice: 36, stock: 95, tag: "طازج مجمد" }
     ];
 
     function renderProducts(filter) {
@@ -453,37 +412,22 @@
       for (var i = 0; i < products.length; i++) {
         var p = products[i];
         if (p.cat !== filter) continue;
-        html += '<div class="product-card">';
-        html += '<div><div class="p-top"><span class="p-tag">' + p.tag + '</span><span class="p-stock">متوفر: ' + p.stock + '</span></div>';
-        html += '<h4>' + p.name + '</h4>';
-        html += '<div class="p-price"><strong>' + p.price.toLocaleString() + ' ريال</strong><del>' + p.oldPrice.toLocaleString() + '</del></div></div>';
-        html += '<button onclick="openPayModal(' + p.price + ', \'' + p.name + '\')" class="btn-card">💳 شراء بالبطاقة الذكية</button>';
-        html += '</div>';
+        html += '<div class="product-card"><div><div class="p-top"><span class="p-tag">' + p.tag + '</span><span class="p-stock">متوفر: ' + p.stock + '</span></div><h4>' + p.name + '</h4><div class="p-price"><strong>' + p.price + ' ر.س</strong><del>' + p.oldPrice + ' ر.س</del></div></div><button onclick="openPayModal(' + p.price + ',\'' + p.name + '\')" class="btn-card">💳 شراء بالبطاقة / مدى</button></div>';
       }
       document.getElementById('products-grid').innerHTML = html;
     }
 
-    function filterCat(cat, btn) {
-      document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      renderProducts(cat);
-    }
-
-    function openPayModal(price, name) {
-      selectedOrder = { name: name, price: price };
-      document.getElementById('modal-item').innerText = "المنتج: " + name;
-      document.getElementById('modal-price').innerText = "المبلغ المطلوب: " + price.toLocaleString() + " ريال";
-      document.getElementById('pay-modal').classList.remove('hidden');
-    }
-
+    function filterCat(cat, btn) { document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); }); btn.classList.add('active'); renderProducts(cat); }
+    function openPayModal(price, name) { selectedOrder = { name: name, price: price }; document.getElementById('modal-item').innerText = "المنتج: " + name; document.getElementById('modal-price').innerText = "المبلغ: " + price + " ر.س"; document.getElementById('pay-modal').classList.remove('hidden'); }
     function closeModal() { document.getElementById('pay-modal').classList.add('hidden'); }
-    function confirmDemoOrder() { alert("✅ تم تسجيل طلبك بنجاح (" + selectedOrder.name + " - " + selectedOrder.price.toLocaleString() + " ريال)."); closeModal(); }
+    function confirmDemoOrder() { alert("✅ تم تسجيل طلبك بنجاح (" + selectedOrder.name + " - " + selectedOrder.price + " ر.س)."); closeModal(); }
 
     function requestAdminTab(tabName) {
       if (isAdminUnlocked) { showTab(tabName); return; }
       var pin = prompt("🔐 قسم خاص بالإدارة - أدخل رمز الدخول السري:");
       if (pin === ADMIN_PIN) {
         isAdminUnlocked = true;
+        document.getElementById('btn-warehouse').innerText = "🏭 المخازن";
         document.getElementById('btn-crew').innerText = "🚚 التوزيع";
         document.getElementById('btn-control').innerText = "📊 الإدارة";
         showTab(tabName);
@@ -497,25 +441,11 @@
       document.getElementById('btn-' + tabName).classList.add('active');
     }
 
-    var staySeconds = (2 * 3600) + (15 * 60);
-    var shiftSeconds = (1 * 3600) + (42 * 60) + 18;
-    function formatTime(sec) {
-      var h = Math.floor(sec / 3600);
-      var m = Math.floor((sec % 3600) / 60);
-      var s = sec % 60;
-      return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
-    }
-    setInterval(function() {
-      if (staySeconds > 0) staySeconds--;
-      if (shiftSeconds > 0) shiftSeconds--;
-      document.getElementById('timer-stay').innerText = formatTime(staySeconds);
-      document.getElementById('timer-shift').innerText = formatTime(shiftSeconds);
-    }, 1000);
+    var staySeconds = 8100, shiftSeconds = 6138;
+    function formatTime(sec) { var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return (h < 10 ? "0" + h : h) + ":" + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s); }
+    setInterval(function() { if (staySeconds > 0) staySeconds--; if (shiftSeconds > 0) shiftSeconds--; document.getElementById('timer-stay').innerText = formatTime(staySeconds); document.getElementById('timer-shift').innerText = formatTime(shiftSeconds); }, 1000);
 
-    renderProducts('canned');
-    renderFleet();
-    renderWorkers();
-    renderAuditLog();
+    renderProducts('canned'); renderWarehouse(); renderFleet(); renderWorkers(); renderAuditLog();
   </script>
 </body>
 </html>
