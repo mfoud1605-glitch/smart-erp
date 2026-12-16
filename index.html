@@ -446,6 +446,7 @@
     setInterval(function() { if (staySeconds > 0) staySeconds--; if (shiftSeconds > 0) shiftSeconds--; document.getElementById('timer-stay').innerText = formatTime(staySeconds); document.getElementById('timer-shift').innerText = formatTime(shiftSeconds); }, 1000);
 
     renderProducts('canned'); renderWarehouse(); renderFleet(); renderWorkers(); renderAuditLog();
+    document.getElementById('tab-control').insertAdjacentHTML('afterbegin', '<button onclick="isAdminUnlocked=false;showTab(\'customer\');document.getElementById(\'btn-warehouse\').innerText=\'🔒 المخازن\';document.getElementById(\'btn-crew\').innerText=\'🔒 التوزيع\';document.getElementById(\'btn-control\').innerText=\'🔒 الإدارة\';" style="width:100%;background:#dc2626;color:#fff;border:none;padding:10px;border-radius:12px;font-weight:800;margin-bottom:12px;cursor:pointer;">🔒 قفل أقسام الإدارة والعودة للمتجر</button>');
   </script>
 </body>
 </html>
