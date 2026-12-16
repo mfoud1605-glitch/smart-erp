@@ -4,195 +4,151 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>منظومة Q-Fleet | الهايبر المتنقل الذكي</title>
-    <script src="https://tailwindcss.com"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: #f1f5f9; color: #1e293b; line-height: 1.6; padding-bottom: 40px; }
+    
+    /* الهيدر العلوي */
+    header { background: linear-gradient(135deg, #064e3b, #047857); color: #fff; padding: 18px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    .header-inner { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.25rem; font-weight: 800; }
+    header p { font-size: 0.75rem; color: #a7f3d0; margin-top: 2px; }
+    .live-badge { background: #10b981; color: #022c22; font-size: 0.75rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
+
+    /* أزرار التنقل */
+    nav { max-width: 800px; margin: 16px auto 0; padding: 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tab-btn { padding: 12px 6px; border-radius: 12px; font-weight: 700; font-size: 0.8rem; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: #047857; color: #fff; border-color: #047857; box-shadow: 0 4px 10px rgba(4, 120, 87, 0.25); }
+
+    /* المحتوى الرئيسي */
+    main { max-width: 800px; margin: 20px auto 0; padding: 0 16px; }
+    .hidden { display: none !important; }
+
+    /* بطاقة الشاحنة والرصيد */
+    .hero-card { background: linear-gradient(135deg, #065f46, #0f766e); color: #fff; padding: 20px; border-radius: 18px; box-shadow: 0 8px 20px rgba(6, 95, 70, 0.2); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.2); font-size: 0.7rem; padding: 4px 10px; border-radius: 8px; display: inline-block; }
+    .hero-card h2 { font-size: 1.05rem; margin-top: 8px; font-weight: 800; }
+    .hero-meta { font-size: 0.78rem; color: #ccfbf1; margin-top: 4px; }
+    .tokens-box { background: rgba(0,0,0,0.25); padding: 12px 16px; border-radius: 14px; text-align: center; min-width: 120px; }
+    .tokens-box span { font-size: 0.7rem; color: #e2e8f0; display: block; }
+    .tokens-box strong { font-size: 1.25rem; color: #fcd34d; font-weight: 900; }
+
+    /* العناوين وشبكة المنتجات */
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .section-head h3 { font-size: 1rem; font-weight: 800; color: #0f172a; }
+    .section-head span { font-size: 0.75rem; color: #047857; font-weight: 700; background: #d1fae5; padding: 3px 10px; border-radius: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 24px; }
+
+    /* بطاقة المنتج */
+    .product-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .p-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .p-tag { background: #dcfce7; color: #166534; font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+    .p-stock { font-size: 0.72rem; color: #64748b; }
+    .product-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .p-price { margin-bottom: 12px; }
+    .p-price strong { font-size: 1.15rem; color: #047857; font-weight: 900; }
+    .p-price del { font-size: 0.8rem; color: #94a3b8; margin-right: 6px; }
+    .btn-buy { width: 100%; background: #047857; color: #fff; border: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .btn-buy:active { transform: scale(0.98); }
+
+    /* صندوق المهام التمويلية */
+    .tasks-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 16px; }
+    .tasks-box h3 { font-size: 0.9rem; color: #78350f; font-weight: 800; margin-bottom: 10px; }
+    .task-item { background: #fff; border: 1px solid #fef3c7; padding: 12px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.8rem; }
+    .btn-task { background: #f59e0b; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 800; font-size: 0.75rem; cursor: pointer; white-space: nowrap; }
+    .btn-task:disabled { background: #94a3b8; }
+
+    /* بطاقات الطاقم وبرج المراقبة */
+    .dark-panel { background: #0f172a; color: #fff; padding: 20px; border-radius: 18px; margin-bottom: 16px; }
+    .crew-card { background: #1e293b; border: 1px solid #334155; padding: 14px; border-radius: 12px; font-size: 0.8rem; }
+    .crew-card strong { color: #34d399; display: block; margin-bottom: 4px; }
+    .alert-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+    .stat-card { background: #fff; border: 1px solid #e2e8f0; padding: 16px; border-radius: 16px; text-align: center; }
+    .stat-card small { color: #64748b; font-size: 0.75rem; }
+    .stat-card strong { display: block; font-size: 1.2rem; color: #047857; margin: 4px 0; font-weight: 900; }
+    .list-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; }
+    .list-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.82rem; }
+    .list-row:last-child { border-bottom: none; }
+
+    footer { text-align: center; font-size: 0.75rem; color: #64748b; margin-top: 30px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
   </style>
 </head>
-<body class="text-slate-800">
+<body>
 
-  <header class="bg-emerald-900 text-white shadow-lg sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+  <header>
+    <div class="header-inner">
       <div>
-        <h1 class="text-xl font-black tracking-wide">منظومة Q-Fleet الذكية</h1>
-        <p class="text-xs text-emerald-200">الهايبر المتنقل المستدام • طاقة شمسية 100% • زيرو كاش</p>
+        <h1>منظومة Q-Fleet الذكية</h1>
+        <p>الهايبر المتنقل المستدام • طاقة شمسية 100% • زيرو كاش</p>
       </div>
-      <span class="bg-emerald-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full">نظام حي</span>
+      <span class="live-badge">● نظام حي</span>
     </div>
   </header>
 
-  <nav class="max-w-5xl mx-auto px-4 mt-4 grid grid-cols-3 gap-2">
-    <button onclick="showTab('customer')" id="btn-customer" class="tab-btn bg-emerald-700 text-white py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm shadow">🛒 تطبيق المستهلك</button>
-    <button onclick="showTab('crew')" id="btn-crew" class="tab-btn bg-white text-slate-700 py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm border">🚚 طاقم الشاحنة</button>
-    <button onclick="showTab('control')" id="btn-control" class="tab-btn bg-white text-slate-700 py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm border">📡 برج المراقبة</button>
+  <nav>
+    <button onclick="showTab('customer')" id="btn-customer" class="tab-btn active">🛒 المستهلك</button>
+    <button onclick="showTab('crew')" id="btn-crew" class="tab-btn">🚚 طاقم الشاحنة</button>
+    <button onclick="showTab('control')" id="btn-control" class="tab-btn">📡 برج المراقبة</button>
   </nav>
 
-  <main class="max-w-5xl mx-auto px-4 py-6">
-
-    <section id="tab-customer" class="tab-content space-y-5">
-      <div class="bg-gradient-to-l from-emerald-800 to-teal-700 text-white p-5 rounded-2xl shadow-md">
-        <div class="flex justify-between items-center">
-          <div>
-            <span class="text-xs bg-white/20 px-2.5 py-1 rounded-lg">أقرب شاحنة متوقفة الآن</span>
-            <h2 class="text-lg font-bold mt-2">شاحنة رقم #04 - قطاع المعلبات والمواد الجافة</h2>
-            <p class="text-xs text-emerald-100 mt-1">📍 المسافة: 320 متر • ⏱️ متبقي في الحي: 02:15:00</p>
-          </div>
-          <div class="text-left bg-white/10 p-3 rounded-xl">
-            <p class="text-xs">رصيد النقاط المقيدة</p>
-            <p class="text-xl font-black text-amber-300" id="user-tokens">1,500 نقطة</p>
-          </div>
+  <main>
+    <!-- 1. تطبيق المستهلك -->
+    <section id="tab-customer" class="tab-content">
+      <div class="hero-card">
+        <div>
+          <span class="hero-tag">أقرب شاحنة متوقفة الآن</span>
+          <h2>شاحنة #04 - قطاع المعلبات والمواد الجافة</h2>
+          <p class="hero-meta">📍 المسافة: 320 متر • ⏱️ متبقي في الحي: 02:15:00</p>
+        </div>
+        <div class="tokens-box">
+          <span>رصيد النقاط المقيدة</span>
+          <strong id="user-tokens">1,500 نقطة</strong>
         </div>
       </div>
 
-      <div class="flex justify-between items-center">
-        <h3 class="font-bold text-base">عروض التوفير المباشر (إفراغ المصانع)</h3>
-        <span class="text-xs text-emerald-700 font-semibold">صلاحية > 12 شهراً</span>
+      <div class="section-head">
+        <h3>عروض التوفير المباشر (إفراغ المصانع)</h3>
+        <span>صلاحية > 12 شهراً</span>
       </div>
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      <div id="products-grid" class="grid-2"></div>
 
-      <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl">
-        <h3 class="font-bold text-amber-900 text-sm">🎯 المهام التمويلية المقيدة (اكسب نقاط شراء مجانية)</h3>
-        <div class="mt-3 space-y-2 text-xs">
-          <div class="bg-white p-3 rounded-xl flex justify-between items-center border">
-            <span>📦 تسليم 10 كراتين فارغة لإعادة التدوير عند الشاحنة</span>
-            <button onclick="earnTokens(500, this)" class="bg-amber-500 text-white px-3 py-1.5 rounded-lg font-bold">+500 نقطة</button>
-          </div>
-          <div class="bg-white p-3 rounded-xl flex justify-between items-center border">
-            <span>📢 مشاركة موقع الشاحنة في مجموعة الحي</span>
-            <button onclick="earnTokens(300, this)" class="bg-amber-500 text-white px-3 py-1.5 rounded-lg font-bold">+300 نقطة</button>
-          </div>
+      <div class="tasks-box">
+        <h3>🎯 المهام التمويلية المقيدة (اكسب نقاط شراء مجانية)</h3>
+        <div class="task-item">
+          <span>📦 تسليم 10 كراتين فارغة لإعادة التدوير عند الشاحنة</span>
+          <button onclick="earnTokens(500, this)" class="btn-task">+500 نقطة</button>
+        </div>
+        <div class="task-item">
+          <span>📢 مشاركة موقع الشاحنة في مجموعة الحي</span>
+          <button onclick="earnTokens(300, this)" class="btn-task">+300 نقطة</button>
         </div>
       </div>
     </section>
 
-    <section id="tab-crew" class="tab-content hidden space-y-4">
-      <div class="bg-slate-900 text-white p-5 rounded-2xl">
-        <h2 class="font-bold text-base">نظام الـ 4 موظفين (خط التجميع وتدوير المهام)</h2>
-        <p class="text-xs text-slate-400 mt-1">التدوير الإلزامي القادم خلال: <span class="text-emerald-400 font-bold">01:42:18</span></p>
-        <div class="grid grid-cols-2 gap-3 mt-4 text-xs">
-          <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-            <span class="text-emerald-400 font-bold">1. السائق</span>
-            <p class="mt-1">مراقبة المسار والطاقة الشمسية (شحن 94%)</p>
-          </div>
-          <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-            <span class="text-emerald-400 font-bold">2. موصل الخدمة</span>
-            <p class="mt-1">توصيل لباب البيت + جهاز NFC لاسلكي</p>
-          </div>
-          <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-            <span class="text-amber-400 font-bold">3. الفرز الداخلي</span>
-            <p class="mt-1">تجهيز الطلبات وتمريرها عبر نافذة الفرز</p>
-          </div>
-          <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-            <span class="text-amber-400 font-bold">4. المحاسب الخارجي</span>
-            <p class="mt-1">مسح بطاقة كيو الذكية (زيرو كاش 100%)</p>
-          </div>
+    <!-- 2. طاقم الشاحنة -->
+    <section id="tab-crew" class="tab-content hidden">
+      <div class="dark-panel">
+        <h2 style="font-size:1rem; font-weight:800;">نظام الـ 4 موظفين (خط التجميع وتدوير المهام)</h2>
+        <p style="font-size:0.78rem; color:#94a3b8; margin:4px 0 14px;">التدوير الإلزامي القادم خلال: <strong style="color:#34d399;">01:42:18</strong></p>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="crew-card"><strong>1. السائق</strong>مراقبة المسار والطاقة الشمسية (شحن 94%)</div>
+          <div class="crew-card"><strong>2. موصل الخدمة</strong>توصيل لباب البيت + جهاز NFC لاسلكي</div>
+          <div class="crew-card"><strong>3. الفرز الداخلي</strong>تجهيز الطلبات وتمريرها عبر نافذة الفرز</div>
+          <div class="crew-card"><strong>4. المحاسب الخارجي</strong>مسح بطاقة كيو الذكية (زيرو كاش 100%)</div>
         </div>
       </div>
-      <div class="bg-red-50 border border-red-200 p-4 rounded-xl text-xs text-red-800 font-semibold">
-        🛡️ تنبيه النزاهة: يُحظر استلام أي مبالغ نقدية (كاش) نهائياً. جميع العمليات تتم عبر بطاقات NFC أو النقاط المقيدة.
-      </div>
+      <div class="alert-box">🛡️ تنبيه النزاهة: يُحظر استلام أي مبالغ نقدية (كاش) نهائياً. جميع العمليات تتم عبر بطاقات NFC أو النقاط المقيدة.</div>
     </section>
 
-    <section id="tab-control" class="tab-content hidden space-y-4">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white p-4 rounded-2xl border shadow-sm">
-          <p class="text-xs text-slate-500">إنتاج الطاقة الشمسية</p>
-          <p class="text-lg font-black text-emerald-700 mt-1">250 kW</p>
-          <p class="text-[11px] text-emerald-600">فاتورة كهرباء: 0</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border shadow-sm">
-          <p class="text-xs text-slate-500">المستودع المركزي</p>
-          <p class="text-lg font-black text-slate-800 mt-1">2,500 م²</p>
-          <p class="text-[11px] text-slate-500">نظام Cross-Docking</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border shadow-sm">
-          <p class="text-xs text-slate-500">تنبيهات الإمداد (15%)</p>
-          <p class="text-lg font-black text-amber-600 mt-1">شاحنة #02</p>
-          <p class="text-[11px] text-amber-600">تم إرسال Van الدعم</p>
-        </div>
-        <div class="bg-white p-4 rounded-2xl border shadow-sm">
-          <p class="text-xs text-slate-500">التسوية الرقمية</p>
-          <p class="text-lg font-black text-blue-700 mt-1">100%</p>
-          <p class="text-[11px] text-blue-600">Zero-Cash Active</p>
-        </div>
+    <!-- 3. برج المراقبة -->
+    <section id="tab-control" class="tab-content hidden">
+      <div class="grid-2">
+        <div class="stat-card"><small>إنتاج الطاقة الشمسية</small><strong>250 kW</strong><small style="color:#047857;">فاتورة كهرباء: 0</small></div>
+        <div class="stat-card"><small>المستودع المركزي</small><strong>2,500 م²</strong><small>نظام Cross-Docking</small></div>
+        <div class="stat-card"><small>تنبيهات الإمداد (15%)</small><strong style="color:#d97706;">شاحنة #02</strong><small style="color:#d97706;">تم إرسال Van الدعم</small></div>
+        <div class="stat-card"><small>التسوية الرقمية</small><strong style="color:#1d4ed8;">100%</strong><small style="color:#1d4ed8;">Zero-Cash Active</small></div>
       </div>
-      <div class="bg-white p-4 rounded-2xl border text-xs space-y-2">
-        <h3 class="font-bold text-sm">حالة أقسام التخزين المبرد والمجمد</h3>
-        <div class="flex justify-between py-2 border-b"><span>قسم اللحوم والمجمدات (200 م²)</span><span class="font-bold text-blue-700">-21°C (مستقر)</span></div>
-        <div class="flex justify-between py-2 border-b"><span>قسم الخضروات والرذاذ المائي (300 م²)</span><span class="font-bold text-emerald-700">+4°C / رطوبة 90%</span></div>
-        <div class="flex justify-between py-2"><span>قسم المعلبات والأوزان الثقيلة (800 م²)</span><span class="font-bold text-slate-700">جاهز للشحن</span></div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="text-center text-xs text-slate-400 py-6 border-t mt-8">
-    تصميم وتطوير: م. محمد فؤاد • منظومة Q-Fleet اللوجستية المستدامة
-  </footer>
-
-  <script>
-    let tokens = 1500;
-    const products = [
-      { name: "فاصوليا كيو (عرض حبتين)", price: 500, oldPrice: 1000, stock: 450, tag: "خصم 50%" },
-      { name: "حليب مجفف عائلي 1.8 كجم", price: 2400, oldPrice: 3600, stock: 180, tag: "إفراغ مصنع" },
-      { name: "زيت طبخ نقي 1.5 لتر", price: 1100, oldPrice: 1650, stock: 310, tag: "الأكثر طلباً" },
-      { name: "صدور دجاج مجمدة طرية 2 كجم", price: 2100, oldPrice: 3000, stock: 120, tag: "تجميد عميق" }
-    ];
-
-    function renderProducts() {
-      const grid = document.getElementById('products-grid');
-      grid.innerHTML = products.map((p) => `
-        <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-start">
-              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded">${p.tag}</span>
-              <span class="text-xs text-slate-400">متوفر: ${p.stock}</span>
-            </div>
-            <h4 class="font-bold text-sm mt-2">${p.name}</h4>
-            <div class="mt-2 flex items-baseline gap-2">
-              <span class="text-lg font-black text-emerald-700">${p.price} نقطة</span>
-              <span class="text-xs text-slate-400 line-through">${p.oldPrice}</span>
-            </div>
-          </div>
-          <button onclick="buyProduct(${p.price}, '${p.name}')" class="mt-3 w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2 rounded-xl text-xs font-bold transition">
-            طلب عبر بطاقة كيو / النقاط
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function buyProduct(price, name) {
-      if (tokens >= price) {
-        tokens -= price;
-        document.getElementById('user-tokens').innerText = tokens.toLocaleString() + " نقطة";
-        alert("✅ تم خصم " + price + " نقطة لطلب (" + name + "). توجه لنافذة الاستلام أو انتظر موصل الخدمة!");
-      } else {
-        alert("⚠️ رصيد النقاط غير كافٍ! أنجز إحدى المهام التمويلية بالأسفل أو ادفع ببطاقة كيو NFC.");
-      }
-    }
-
-    function earnTokens(amount, btn) {
-      tokens += amount;
-      document.getElementById('user-tokens').innerText = tokens.toLocaleString() + " نقطة";
-      btn.disabled = true;
-      btn.innerText = "تم الإنجاز ✓";
-      btn.classList.replace('bg-amber-500', 'bg-slate-400');
-    }
-
-    function showTab(tabName) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-emerald-700', 'text-white');
-        btn.classList.add('bg-white', 'text-slate-700', 'border');
-      });
-      const activeBtn = document.getElementById('btn-' + tabName);
-      activeBtn.classList.remove('bg-white', 'text-slate-700', 'border');
-      activeBtn.classList.add('bg-emerald-700', 'text-white');
-    }
-
-    renderProducts();
-  </script>
-</body>
-</html>
+      <div class="list-card">
+        <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:8px;">حالة أقسام التخزين المبرد والمجمد</h3>
+        <div class="list-row"><span>قسم اللحوم والمجمدات (200 م²)</span><strong style="color:#1d4ed8;">-21°C (مستقر)</strong></div>
+        <div class="list-row"><span>قسم الخضروات والرذاذ المائي (300 م²)</span><strong style="color:#047857;">+4°C / رطوبة 90%</strong></div>
